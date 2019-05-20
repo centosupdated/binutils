@@ -354,6 +354,10 @@ Patch50: binutils-x86_64-ibt-enabled-tlsdesc.patch
 # Lifetime: Maybe fixed in 2.32.
 Patch51: binutils-gold-8-byte-note-segments.patch
 
+# Purpose:  Allow OS specific sections in section groups.
+# Lifetime: Might be fixed in 2.33
+Patch9999: binutils-special-sections-in-groups.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -529,6 +533,8 @@ using libelf instead of BFD.
 %patch49 -p1
 %patch50 -p1
 %patch51 -p1
+
+%patch9999 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -961,6 +967,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Mon May 20 2019 Pablo Greco <pgreco@centosproject.org> - 2.30-49
+- Fix bad linking in armhfp
+
 * Tue Oct 09 2018 Nick Clifton  <nickc@redhat.com> - 2.30-49
 - Have the GOLD linker produce 8-byte aligned GNU Property notes.  (#1614908)
 
