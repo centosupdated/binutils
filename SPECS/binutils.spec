@@ -380,6 +380,10 @@ Patch56: binutils-AArch64-gold.patch
 # Lifetime: Fixed in 2.33
 Patch57: binutils-multiple-relocs-for-same-section.patch
 
+# Purpose:  Allow OS specific sections in section groups.
+# Lifetime: Might be fixed in 2.33
+Patch9999: binutils-special-sections-in-groups.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -561,6 +565,10 @@ using libelf instead of BFD.
 %patch55 -p1
 %patch56 -p1
 %patch57 -p1
+
+%ifarch %{arm}
+%patch9999 -p1
+%endif
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -993,6 +1001,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed Nov  6 2019 Pablo Greco <pgreco@centosproject.org> - 2.30-58
+- Fix bad linking in armhfp
+
 * Fri Sep 13 2019 Nick Clifton  <nickc@redhat.com> 2.30-58
 - Stop the BFD library from complaining about sections with multiple sets of relocations.  (#1749084)
 
