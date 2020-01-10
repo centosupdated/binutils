@@ -63,7 +63,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 58%{?dist}
+Release: 58%{?dist}.0.1
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -1001,6 +1001,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Fri Jan 10 2020 bstinson@centosproject.org - 2.30-58.0.1
+- Rebuild to allow us to obsolete erroneously released i686 packages
+
 * Wed Nov  6 2019 Pablo Greco <pgreco@centosproject.org> - 2.30-58
 - Fix bad linking in armhfp
 
