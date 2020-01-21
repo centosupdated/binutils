@@ -28,6 +28,12 @@
 # relocations against absolute symbols.
 %define default_generate_notes 0
 
+# Enable thread support in the GOLD linker (if it is being built).  This is
+# particularly important if plugins to the linker intend to use threads
+# themselves.  See BZ 1636479 for more details.  This option is made
+# configurable in case there is ever a need to disable thread support.
+%define enable_threading 1
+
 #----End of Configure Options------------------------------------------------
 
 # Default: Not bootstrapping.
@@ -63,7 +69,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 57%{?dist}
+Release: 68%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -374,6 +380,42 @@ Patch55: binutils-x86-IBT-and-missing-notes.patch
 # Lifetime: Fixed in 2.32
 Patch56: binutils-AArch64-gold.patch
 
+# Purpose:  Stop the BFD library from complaining about files with multiple
+#           relocations against the same section.  Allows examination of
+#           special kernel modules.
+# Lifetime: Fixed in 2.33
+Patch57: binutils-multiple-relocs-for-same-section.patch
+
+# Purpose:  Stop the linker from merging groups which have different settings
+#           of the SHF_EXCLUDE flag.
+# Lifetime: Fixed in 2.33
+Patch58: binutils-do-not-merge-differing-SHF_EXCLUDE-groups.patch
+
+# Purpose:  Add support for the SVE variant PCS in AArch64.
+# Lifetime: Fixed in 2.33
+Patch59: binutils-aarch64-STO_AARCH64_VARIANT_PCS.patch
+
+# Purpose:  Add fixes and markers for Coverity test failures.
+# Lifetime: Permanent.
+Patch60: binutils-coverity-fixes.patch
+
+# Purpose:  Improve objcopy's merging of GNU build attribute notes.
+# Lifetime: Fixed in 2.33
+Patch61: binutils-improved-note-merging.patch
+
+# Purpose: Add check to readelf in order to prevent an integer overflow.
+# Lifetime: Fixed in 2.33
+Patch62: binutils-CVE-2019-14444.patch
+
+# Purpose: Fix a seg-fault in gold when linking corrupt input files.
+# Lifetime: Fixed in 2.34 (maybe)
+Patch63: binutils-CVE-2019-1010204.patch
+
+# Purpose: Add a feature to the x86/64 assembler to create
+#           workarounds for the Intel Jcc Erratum.
+# Lifetime: Fixed in 2.34
+Patch64: binutils-x86_JCC_Erratum.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -554,6 +596,14 @@ using libelf instead of BFD.
 %patch54 -p1
 %patch55 -p1
 %patch56 -p1
+%patch57 -p1
+%patch58 -p1
+%patch59 -p1
+%patch60 -p1
+%patch61 -p1
+%patch62 -p1
+%patch63 -p1
+%patch64 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -695,6 +745,11 @@ export LDFLAGS=$RPM_LD_FLAGS
   --enable-generate-build-notes=yes \
 %else
   --enable-generate-build-notes=no \
+%endif
+%if %{enable_threading}
+  --enable-threads=yes \
+%else
+  --enable-threads=no \
 %endif
   $CARGS \
   --enable-plugins \
@@ -986,6 +1041,42 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Thu Nov 27 2019 Nick Clifton  <nickc@redhat.com> - 2.30-68
+- Backport H.J.Lu's patch to add a workaround for the JCC Errata to the assembler.  (#1777002)
+
+* Thu Nov 21 2019 Nick Clifton  <nickc@redhat.com> - 2.30-67
+- Fix a buffer overrun in the note merging code.  (#1774507)
+
+* Fri Nov 08 2019 Nick Clifton  <nickc@redhat.com> 2.30-66
+- Fix a seg-fault in gold when linking corrupt input files.  (#1739254)
+
+* Thu Nov 07 2019 Nick Clifton  <nickc@redhat.com> 2.30-65
+- NVR bump to allow rebuild with reverted version of glibc in the buildroot.
+
+* Wed Nov 06 2019 Nick Clifton  <nickc@redhat.com> 2.30-64
+- Stop note merging with no effect from creating null filled note sections.
+
+* Wed Nov 06 2019 Nick Clifton  <nickc@redhat.com> 2.30-63
+- Stop objcopy from generating a exit failure status when merging corrupt notes.
+
+* Fri Nov 01 2019 Nick Clifton  <nickc@redhat.com> 2.30-62
+- Fix binutils testsuite failure introduced by -60 patch.  (#1767711)
+
+* Tue Oct 29 2019 Nick Clifton  <nickc@redhat.com> 2.30-61
+- Enable threading in the GOLD linker.  (#1729225)
+- Add check to readelf in order to prevent an integer overflow.
+
+* Mon Oct 28 2019 Nick Clifton  <nickc@redhat.com> 2.30-60
+- Add support for SVE Vector PCS on AArch64.  (#1726637)
+- Add fixes for coverity test failures.
+- Improve objcopy's ability to merge GNU build attribute notes.
+
+* Mon Oct 28 2019 Nick Clifton  <nickc@redhat.com> 2.30-59
+- Stop the linker from merging groups with different settings of the SHF_EXCLUDE flag.  (#1730906)
+
+* Fri Sep 13 2019 Nick Clifton  <nickc@redhat.com> 2.30-58
+- Stop the BFD library from complaining about sections with multiple sets of relocations.  (#1749084)
+
 * Mon May 20 2019 Nick Clifton  <nickc@redhat.com> - 2.30-57
 - Fix a thinko in the new gas tests for the s390x arch13 extension.  (#1710860)
 
