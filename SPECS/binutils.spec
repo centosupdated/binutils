@@ -385,6 +385,8 @@ Patch57: binutils-multiple-relocs-for-same-section.patch
 # Lifetime: Fixed in 2.34
 Patch58: binutils-x86_JCC_Erratum.patch
 
+Patch9999: binutils-special-sections-in-groups.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -567,6 +569,10 @@ using libelf instead of BFD.
 %patch56 -p1
 %patch57 -p1
 %patch58 -p1
+
+%ifarch %{arm}
+%patch9999 -p1
+%endif
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
