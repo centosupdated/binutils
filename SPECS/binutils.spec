@@ -54,7 +54,7 @@ Version: 2.27
 # Note: The Release string *must* be different from that used by any of the
 # devtoolset binutils associated with this release.  That is why ".base"
 # has been appended here.  See BZ 1337617 for more details.
-Release: 41.base%{?dist}.1
+Release: 41.base%{?dist}.2
 License: GPLv3+
 Group: Development/Tools
 URL: http://sources.redhat.com/binutils
@@ -369,6 +369,11 @@ Patch60: binutils-CVE-2018-1000876.patch
 # Lifetime: Fixed in 2.33
 Patch61: binutils-multiple-relocs-for-same-section.patch
 
+# Purpose: Add a feature to the x86/64 assembler to create
+#           workarounds for the Intel Jcc Erratum.
+# Lifetime: Fixed in 2.34
+Patch62: binutils-x86-JCC-Erratum.patch
+
 
 # Purpose:  A *temporary* patch to disable the generation of
 #           R_X86_64_GOTPCRELX and R_X86_64_REX_GETPCRELX relocations by the
@@ -569,6 +574,7 @@ using libelf instead of BFD.
 %patch59 -p1
 %patch60 -p1
 %patch61 -p1
+%patch62 -p1
 
 # TEMPORARY patches.
 %patch998 -p1
@@ -980,6 +986,9 @@ exit 0
 
 #---------------------------------------------------------------------------------
 %changelog
+* Thu Dec 12 2019 Nick Clifton  <nickc@redhat.com> 2.27-42.base.2
+- Implement assembler workaround for Intel JCC microcode bug.  (#1782776)
+
 * Thu Sep 26 2019 Nick Clifton  <nickc@redhat.com> 2.27-41.base.1
 - Stop the BFD library from complaining about multiple reloc sections for the same code section.  (#1755779)
 
