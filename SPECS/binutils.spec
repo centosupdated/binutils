@@ -63,7 +63,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 58%{?dist}.0.1
+Release: 58%{?dist}.1
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -380,9 +380,10 @@ Patch56: binutils-AArch64-gold.patch
 # Lifetime: Fixed in 2.33
 Patch57: binutils-multiple-relocs-for-same-section.patch
 
-# Purpose:  Allow OS specific sections in section groups.
-# Lifetime: Might be fixed in 2.33
-Patch9999: binutils-special-sections-in-groups.patch
+# Purpose: Add a feature to the x86/64 assembler to create
+#           workarounds for the Intel Jcc Erratum.
+# Lifetime: Fixed in 2.34
+Patch58: binutils-x86_JCC_Erratum.patch
 
 #----------------------------------------------------------------------------
 
@@ -565,10 +566,7 @@ using libelf instead of BFD.
 %patch55 -p1
 %patch56 -p1
 %patch57 -p1
-
-%ifarch %{arm}
-%patch9999 -p1
-%endif
+%patch58 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1001,11 +999,8 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
-* Fri Jan 10 2020 bstinson@centosproject.org - 2.30-58.0.1
-- Rebuild to allow us to obsolete erroneously released i686 packages
-
-* Wed Nov  6 2019 Pablo Greco <pgreco@centosproject.org> - 2.30-58
-- Fix bad linking in armhfp
+* Mon Dec 16 2019 Nick Clifton  <nickc@redhat.com> - 2.30-58.1
+- Backport H.J.Lu's patch to add a workaround for the JCC Errata to the assembler. (#1783957)
 
 * Fri Sep 13 2019 Nick Clifton  <nickc@redhat.com> 2.30-58
 - Stop the BFD library from complaining about sections with multiple sets of relocations.  (#1749084)
