@@ -54,7 +54,7 @@ Version: 2.27
 # Note: The Release string *must* be different from that used by any of the
 # devtoolset binutils associated with this release.  That is why ".base"
 # has been appended here.  See BZ 1337617 for more details.
-Release: 41.base%{?dist}.2
+Release: 41.base%{?dist}.3
 License: GPLv3+
 Group: Development/Tools
 URL: http://sources.redhat.com/binutils
@@ -374,6 +374,12 @@ Patch61: binutils-multiple-relocs-for-same-section.patch
 # Lifetime: Fixed in 2.34
 Patch62: binutils-x86-JCC-Erratum.patch
 
+# Purpose:  Allow the BFD library to handle the copying of files which
+#            contain secondary reloc sections.
+# Lifetime: Fixed in 2.35 
+Patch63: binutils-copy-multiple-relocs.patch
+
+
 
 # Purpose:  A *temporary* patch to disable the generation of
 #           R_X86_64_GOTPCRELX and R_X86_64_REX_GETPCRELX relocations by the
@@ -575,6 +581,7 @@ using libelf instead of BFD.
 %patch60 -p1
 %patch61 -p1
 %patch62 -p1
+%patch63 -p1
 
 # TEMPORARY patches.
 %patch998 -p1
@@ -986,7 +993,10 @@ exit 0
 
 #---------------------------------------------------------------------------------
 %changelog
-* Thu Dec 12 2019 Nick Clifton  <nickc@redhat.com> 2.27-42.base.2
+* Tue Feb 18 2020 Nick Clifton  <nickc@redhat.com> - 2.27-41.base.3
+- Allow the BFD library to handle the copying of files containing secondary reloc sections.  (#1804149)
+
+* Thu Dec 12 2019 Nick Clifton  <nickc@redhat.com> 2.27-41.base.2
 - Implement assembler workaround for Intel JCC microcode bug.  (#1782776)
 
 * Thu Sep 26 2019 Nick Clifton  <nickc@redhat.com> 2.27-41.base.1
