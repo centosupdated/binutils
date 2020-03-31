@@ -54,7 +54,7 @@ Version: 2.27
 # Note: The Release string *must* be different from that used by any of the
 # devtoolset binutils associated with this release.  That is why ".base"
 # has been appended here.  See BZ 1337617 for more details.
-Release: 41.base%{?dist}.3
+Release: 43.base%{?dist}
 License: GPLv3+
 Group: Development/Tools
 URL: http://sources.redhat.com/binutils
@@ -374,12 +374,6 @@ Patch61: binutils-multiple-relocs-for-same-section.patch
 # Lifetime: Fixed in 2.34
 Patch62: binutils-x86-JCC-Erratum.patch
 
-# Purpose:  Allow the BFD library to handle the copying of files which
-#            contain secondary reloc sections.
-# Lifetime: Fixed in 2.35 
-Patch63: binutils-copy-multiple-relocs.patch
-
-
 
 # Purpose:  A *temporary* patch to disable the generation of
 #           R_X86_64_GOTPCRELX and R_X86_64_REX_GETPCRELX relocations by the
@@ -399,8 +393,6 @@ Patch998: binutils-2.27-suppress-R_X86_64_GOTPCRELX.patch
 # Lifetime: Delete in NEXT release.
 Patch999: binutils-SUPPRESS-PPC-TLBIE-CHECK.patch
 
-#CentOS armhfp
-Patch9999: binutils-armhfp-fix.patch
 #---------------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -583,15 +575,11 @@ using libelf instead of BFD.
 %patch60 -p1
 %patch61 -p1
 %patch62 -p1
-%patch63 -p1
 
 # TEMPORARY patches.
 %patch998 -p1
 %patch999 -p1
 
-%ifarch %{arm}
-%patch9999 -p1
-%endif
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 
 # On ppc64 and aarch64, we might use 64KiB pages
@@ -998,14 +986,11 @@ exit 0
 
 #---------------------------------------------------------------------------------
 %changelog
-* Tue Feb 18 2020 Nick Clifton  <nickc@redhat.com> - 2.27-41.base.3
-- Allow the BFD library to handle the copying of files containing secondary reloc sections.  (#1804149)
+* Wed Dec 04 2019 Nick Clifton  <nickc@redhat.com> 2.27-43.base
+- Implement assembler workaround for Intel JCC microcode bug.  (#1778892)
 
-* Thu Dec 12 2019 Nick Clifton  <nickc@redhat.com> 2.27-41.base.2
-- Implement assembler workaround for Intel JCC microcode bug.  (#1782776)
-
-* Thu Sep 26 2019 Nick Clifton  <nickc@redhat.com> 2.27-41.base.1
-- Stop the BFD library from complaining about multiple reloc sections for the same code section.  (#1755779)
+* Tue Sep 10 2019 Nick Clifton  <nickc@redhat.com> 2.27-42.base
+- Stop the BFD library from complaining about sections with multiple sets of relocations.  (#1749085)
 
 * Mon Apr 15 2019 Nick Clifton  <nickc@redhat.com> 2.27-41.base
 - Fix up some linker tests that fail because of the R_x86_64_GOTPCRELX patch.  (#1699745)
