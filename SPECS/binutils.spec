@@ -63,7 +63,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 58%{?dist}.1
+Release: 58%{?dist}.2
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -385,7 +385,10 @@ Patch57: binutils-multiple-relocs-for-same-section.patch
 # Lifetime: Fixed in 2.34
 Patch58: binutils-x86_JCC_Erratum.patch
 
-Patch9999: binutils-special-sections-in-groups.patch
+# Purpose:  Allow the BFD library to handle the copying of files which
+#            contain secondary reloc sections.
+# Lifetime: Fixed in 2.35 
+Patch59: binutils-copy-multiple-relocs.patch
 
 #----------------------------------------------------------------------------
 
@@ -569,10 +572,7 @@ using libelf instead of BFD.
 %patch56 -p1
 %patch57 -p1
 %patch58 -p1
-
-%ifarch %{arm}
-%patch9999 -p1
-%endif
+%patch59 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1005,6 +1005,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Tue Feb 18 2020 Nick Clifton  <nickc@redhat.com> - 2.30-58.2
+- Allow the BFD library to handle the copying of files containing secondary reloc sections.  (#1803825)
+
 * Mon Dec 16 2019 Nick Clifton  <nickc@redhat.com> - 2.30-58.1
 - Backport H.J.Lu's patch to add a workaround for the JCC Errata to the assembler. (#1783957)
 
