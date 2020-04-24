@@ -270,11 +270,11 @@ diff -rup binutils.orig/bfd/elf.c binutils-2.30/bfd/elf.c
 +				      const Elf_Internal_Shdr * isection,
 +				      Elf_Internal_Shdr *       osection)
 +{
-+  if (isection->sh_type != SHT_SECONDARY_RELOC)
-+    return TRUE;
-+
 +  if (isection == NULL)
 +    return FALSE;
++
++  if (isection->sh_type != SHT_SECONDARY_RELOC)
++    return TRUE;
 +
 +  asection * isec = isection->bfd_section;
 +  if (isec == NULL)
