@@ -431,6 +431,9 @@ Patch66: binutils-CVE-2019-17450.patch
 # Lifetime: Fixed in 2.35 
 Patch67: binutils-copy-multiple-relocs.patch
 
+Patch9999: binutils-special-sections-in-groups.patch
+
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -622,6 +625,10 @@ using libelf instead of BFD.
 %patch65 -p1
 %patch66 -p1
 %patch67 -p1
+
+%ifarch %{arm}
+%patch9999 -p1
+%endif
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
