@@ -69,7 +69,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 74%{?dist}
+Release: 75%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -460,8 +460,13 @@ Patch73: binutils-gold-mismatched-section-flags.patch
 
 # Purpose:  Stop objcopy's --set-section-flag option from accepting the
 #            'shared' flag on non-COFF binaries.
-# Lifetime: 2.34
+# Lifetime: Fixed in 2.34
 Patch74: binutils-objcopy-set-section-flags-shared.patch
+
+# Purpose:  Prevent the s/390 linker from rewriting the GOT access
+#            for certain symbols.
+# Lifetime: Fixed in 2.32
+Patch75: binutils-s390x-prevent-GOT-rewrite.patch
 
 #----------------------------------------------------------------------------
 
@@ -661,6 +666,7 @@ using libelf instead of BFD.
 %patch72 -p1
 %patch73 -p1
 %patch74 -p1
+%patch75 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1098,6 +1104,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Mon Jun 15 2020 Nick Clifton  <nickc@redhat.com> - 2.30-75
+- Prevent the s/390 linker from rewriting the GOT access for certain symbol types.  (#1846972)
+
 * Tue Apr 07 2020 Nick Clifton  <nickc@redhat.com> - 2.30-74
 - Stop the BFD library from issueing warning messages about allocated sections being found outside of loadable segments.  (#1630115)
 - Fix linker testsuite failures for the aarch64 and s390x targets.  (#1632775, #1809101)
