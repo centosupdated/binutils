@@ -69,7 +69,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 68%{?dist}
+Release: 75%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -416,6 +416,58 @@ Patch63: binutils-CVE-2019-1010204.patch
 # Lifetime: Fixed in 2.34
 Patch64: binutils-x86_JCC_Erratum.patch
 
+# Purpose:  Fix a potential seg-fault in the BFD library when parsing
+#            pathalogical debug_info sections.
+# Lifetime: Fixed in 2.34 
+Patch65: binutils-CVE-2019-17451.patch
+
+# Purpose:  Fix a memory exhaustion bug in the BFD library when parsing
+#            corrupt DWARF debug information.
+# Lifetime: Fixed in 2.34 
+Patch66: binutils-CVE-2019-17450.patch
+
+# Purpose:  Allow the BFD library to handle the copying of files which
+#            contain secondary reloc sections.
+# Lifetime: Fixed in 2.35 
+Patch67: binutils-copy-multiple-relocs.patch
+
+# Purpose:  Stop the BFD library from issueing warning messages about allocated
+#            sections being found outside of loadable segments, if they are
+#            found inside debuginfo files.
+# Lifetime: Fixed in 2.33
+Patch68: binutils-do-not-warn-about-debuginfo-files.patch
+
+# Purpose:  Fix failures in the linker testsuite for the s390-linux target.
+# Lifetime: Fixed in 2.33
+Patch69: binutils-s390-ld-test-fixes.patch
+
+# Purpose:  Fix failures in the linker testsuite for the s390-linux target.
+# Lifetime: Fixed in 2.33
+Patch70: binutils-aarch64-ld-test-fixes.patch
+
+# Purpose:  Fix building the binutils with address sanitization enabled.
+# Lifetime: Fixed in 2.33
+Patch71: binutils-sanitize-uses-dlsym.patch
+
+# Purpose:  Fix building the binutils with address sanitization enabled.
+# Lifetime: Fixed in 2.33
+Patch72: binutils-PT_GNU_PROPERTY-segment.patch
+
+# Purpose:  Stop gold from aborting when input sections with the same name
+#            have different flags.
+# Lifetime: 2.33 (probably)
+Patch73: binutils-gold-mismatched-section-flags.patch
+
+# Purpose:  Stop objcopy's --set-section-flag option from accepting the
+#            'shared' flag on non-COFF binaries.
+# Lifetime: Fixed in 2.34
+Patch74: binutils-objcopy-set-section-flags-shared.patch
+
+# Purpose:  Prevent the s/390 linker from rewriting the GOT access
+#            for certain symbols.
+# Lifetime: Fixed in 2.32
+Patch75: binutils-s390x-prevent-GOT-rewrite.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -604,6 +656,17 @@ using libelf instead of BFD.
 %patch62 -p1
 %patch63 -p1
 %patch64 -p1
+%patch65 -p1
+%patch66 -p1
+%patch67 -p1
+%patch68 -p1
+%patch69 -p1
+%patch70 -p1
+%patch71 -p1
+%patch72 -p1
+%patch73 -p1
+%patch74 -p1
+%patch75 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1041,7 +1104,36 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
-* Thu Nov 27 2019 Nick Clifton  <nickc@redhat.com> - 2.30-68
+* Mon Jun 15 2020 Nick Clifton  <nickc@redhat.com> - 2.30-75
+- Prevent the s/390 linker from rewriting the GOT access for certain symbol types.  (#1846972)
+
+* Tue Apr 07 2020 Nick Clifton  <nickc@redhat.com> - 2.30-74
+- Stop the BFD library from issueing warning messages about allocated sections being found outside of loadable segments.  (#1630115)
+- Fix linker testsuite failures for the aarch64 and s390x targets.  (#1632775, #1809101)
+- Fix building the binutils with address sanitization enabled.  (#1678323)
+- Add support for the PT_GNU_PROPERTY segment.  (#1721606)
+- Fix an internal error in the GOLD linker.  (#1722715)
+- Fix the generation of corrupt .note.gnu.property notes.  (#1723533)
+- Stop objcopy's --set-section-flags option from setting the 'shared' flag on non-COFF binaries.  (#1807308)
+- Fix a bug in the secondary reloc processing code.  (#1809186)
+
+* Wed Feb 12 2020 Nick Clifton  <nickc@redhat.com> - 2.30-73
+- Remove bogus assertion.  (#1801879)
+
+* Wed Feb 12 2020 Nick Clifton  <nickc@redhat.com> - 2.30-72
+- Allow the BFD library to handle the copying of files containing secondary reloc sections.  (#1801879)
+
+* Tue Dec 03 2019 Nick Clifton  <nickc@redhat.com> - 2.30-71
+- Fix a potential seg-fault in the BFD library when parsing pathalogical debug_info sections.  (#1779245)
+- Fix a potential memory exhaustion in the BFD library when parsing corrupt DWARF debug information.
+
+* Mon Dec 02 2019 Nick Clifton  <nickc@redhat.com> - 2.30-70
+- Re-enable strip merging build notes.  (#1777760)
+
+* Mon Dec 02 2019 Nick Clifton  <nickc@redhat.com> - 2.30-69
+- Fix linker testsuite failures triggered by annobin update.
+
+* Thu Nov 28 2019 Nick Clifton  <nickc@redhat.com> - 2.30-68
 - Backport H.J.Lu's patch to add a workaround for the JCC Errata to the assembler.  (#1777002)
 
 * Thu Nov 21 2019 Nick Clifton  <nickc@redhat.com> - 2.30-67
