@@ -69,7 +69,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 75%{?dist}
+Release: 77%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -468,6 +468,11 @@ Patch74: binutils-objcopy-set-section-flags-shared.patch
 # Lifetime: Fixed in 2.32
 Patch75: binutils-s390x-prevent-GOT-rewrite.patch
 
+# Purpose:  Have the s/390 assembler include alignment hints in vector
+#           instructions.
+# Lifetime: Fixed in 2.35
+Patch76: binutils-s390-alignment-hints.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -667,6 +672,7 @@ using libelf instead of BFD.
 %patch73 -p1
 %patch74 -p1
 %patch75 -p1
+%patch76 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1104,6 +1110,12 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Thu Aug 20 2020 Nick Clifton  <nickc@redhat.com> - 2.30-77
+- Add tests missing from PT_GNU_SEGMENT patch.  (#1870039)
+
+* Wed Jun 24 2020 Nick Clifton  <nickc@redhat.com> - 2.30-76
+- Have the s.390 assembler include alignment hints with vector instructions.  (#1850490)
+
 * Mon Jun 15 2020 Nick Clifton  <nickc@redhat.com> - 2.30-75
 - Prevent the s/390 linker from rewriting the GOT access for certain symbol types.  (#1846972)
 
