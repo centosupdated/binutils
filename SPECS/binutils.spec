@@ -54,7 +54,7 @@ Version: 2.27
 # Note: The Release string *must* be different from that used by any of the
 # devtoolset binutils associated with this release.  That is why ".base"
 # has been appended here.  See BZ 1337617 for more details.
-Release: 43.base%{?dist}.1
+Release: 44.base%{?dist}
 License: GPLv3+
 Group: Development/Tools
 URL: http://sources.redhat.com/binutils
@@ -992,10 +992,8 @@ exit 0
 
 #---------------------------------------------------------------------------------
 %changelog
-* Wed Feb 12 2020 Nick Clifton  <nickc@redhat.com> - 2.27-43.base.1
-- Allow the BFD library to handle the copying of files containing secondary reloc sections.  (#1804151)
-
-* Wed Dec 04 2019 Nick Clifton  <nickc@redhat.com> 2.27-43.base
+* Thu Feb 13 2020 Nick Clifton  <nickc@redhat.com> 2.27-44.base
+- Allow the BFD library to handle the copying of files which contain secondary reloc sections.  (#1785294)
 - Implement assembler workaround for Intel JCC microcode bug.  (#1778892)
 
 * Tue Sep 10 2019 Nick Clifton  <nickc@redhat.com> 2.27-42.base
