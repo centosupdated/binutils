@@ -69,7 +69,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 73%{?dist}
+Release: 79%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -431,8 +431,52 @@ Patch66: binutils-CVE-2019-17450.patch
 # Lifetime: Fixed in 2.35 
 Patch67: binutils-copy-multiple-relocs.patch
 
-Patch9999: binutils-special-sections-in-groups.patch
+# Purpose:  Stop the BFD library from issueing warning messages about allocated
+#            sections being found outside of loadable segments, if they are
+#            found inside debuginfo files.
+# Lifetime: Fixed in 2.33
+Patch68: binutils-do-not-warn-about-debuginfo-files.patch
 
+# Purpose:  Fix failures in the linker testsuite for the s390-linux target.
+# Lifetime: Fixed in 2.33
+Patch69: binutils-s390-ld-test-fixes.patch
+
+# Purpose:  Fix failures in the linker testsuite for the s390-linux target.
+# Lifetime: Fixed in 2.33
+Patch70: binutils-aarch64-ld-test-fixes.patch
+
+# Purpose:  Fix building the binutils with address sanitization enabled.
+# Lifetime: Fixed in 2.33
+Patch71: binutils-sanitize-uses-dlsym.patch
+
+# Purpose:  Fix building the binutils with address sanitization enabled.
+# Lifetime: Fixed in 2.33
+Patch72: binutils-PT_GNU_PROPERTY-segment.patch
+
+# Purpose:  Stop gold from aborting when input sections with the same name
+#            have different flags.
+# Lifetime: 2.33 (probably)
+Patch73: binutils-gold-mismatched-section-flags.patch
+
+# Purpose:  Stop objcopy's --set-section-flag option from accepting the
+#            'shared' flag on non-COFF binaries.
+# Lifetime: Fixed in 2.34
+Patch74: binutils-objcopy-set-section-flags-shared.patch
+
+# Purpose:  Prevent the s/390 linker from rewriting the GOT access
+#            for certain symbols.
+# Lifetime: Fixed in 2.32
+Patch75: binutils-s390x-prevent-GOT-rewrite.patch
+
+# Purpose:  Have the s/390 assembler include alignment hints in vector
+#           instructions.
+# Lifetime: Fixed in 2.35
+Patch76: binutils-s390-alignment-hints.patch
+
+# Purpose:  Fix the x86 assembler so that it does not scale non-8-bit
+#            displacements.
+# Lifetime: Fixed in 2.32
+Patch77: binutils-x86-gas-scaled-8-bit-displacements.patch
 
 #----------------------------------------------------------------------------
 
@@ -625,10 +669,16 @@ using libelf instead of BFD.
 %patch65 -p1
 %patch66 -p1
 %patch67 -p1
-
-%ifarch %{arm}
-%patch9999 -p1
-%endif
+%patch68 -p1
+%patch69 -p1
+%patch70 -p1
+%patch71 -p1
+%patch72 -p1
+%patch73 -p1
+%patch74 -p1
+%patch75 -p1
+%patch76 -p1
+%patch77 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1066,6 +1116,28 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Fri Aug 21 2020 Nick Clifton  <nickc@redhat.com> - 2.30-79
+- Fix x86 assembler's handling of non-8-bit displacements.  (#1869401)
+
+* Thu Aug 20 2020 Nick Clifton  <nickc@redhat.com> - 2.30-77
+- Add tests missing from PT_GNU_SEGMENT patch.  (#1870039)
+
+* Wed Jun 24 2020 Nick Clifton  <nickc@redhat.com> - 2.30-76
+- Have the s.390 assembler include alignment hints with vector instructions.  (#1850490)
+
+* Mon Jun 15 2020 Nick Clifton  <nickc@redhat.com> - 2.30-75
+- Prevent the s/390 linker from rewriting the GOT access for certain symbol types.  (#1846972)
+
+* Tue Apr 07 2020 Nick Clifton  <nickc@redhat.com> - 2.30-74
+- Stop the BFD library from issueing warning messages about allocated sections being found outside of loadable segments.  (#1630115)
+- Fix linker testsuite failures for the aarch64 and s390x targets.  (#1632775, #1809101)
+- Fix building the binutils with address sanitization enabled.  (#1678323)
+- Add support for the PT_GNU_PROPERTY segment.  (#1721606)
+- Fix an internal error in the GOLD linker.  (#1722715)
+- Fix the generation of corrupt .note.gnu.property notes.  (#1723533)
+- Stop objcopy's --set-section-flags option from setting the 'shared' flag on non-COFF binaries.  (#1807308)
+- Fix a bug in the secondary reloc processing code.  (#1809186)
+
 * Wed Feb 12 2020 Nick Clifton  <nickc@redhat.com> - 2.30-73
 - Remove bogus assertion.  (#1801879)
 
