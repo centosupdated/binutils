@@ -1,31 +1,51 @@
-# Binutils SPEC file.  Can be invoked with the following parameters:
+
+Summary: A GNU collection of binary utilities
+Name: %{?cross}binutils%{?_with_debug:-debug}
+Version: 2.30
+Release: 84%{?dist}
+License: GPLv3+
+URL: https://sourceware.org/binutils
+
+#----------------------------------------------------------------------------
+
+# Binutils SPEC file.  Can be invoked with the following parameters to change
+#  the default behaviour:
 
 # --define "binutils_target arm-linux-gnu" to create arm-linux-gnu-binutils.
-# --with=bootstrap: Build with minimal dependencies.
-# --with=debug: Build without optimizations and without splitting the debuginfo.
-# --without=docs: Skip building documentation.
-# --without=testsuite: Do not run the testsuite.  Default is to run it.
-# --with=testsuite: Run the testsuite.  Default when --with=debug is not to run it.
+#
+# --with bootstrap       Build with minimal dependencies.
+# --with debug           Build without optimizations and without splitting
+#                         the debuginfo into a separate file.
+# --without docs         Skip building documentation.
+# --without testsuite    Do not run the testsuite.  Default is to run it.
+# --without gold         Disable building of the GOLD linker.
+# --with clang           To force building with the CLANG.
+# --without debuginfod   Disable support for debuginfod.
 
 #---Start of Configure Options-----------------------------------------------
 
-# Do not create deterministic archives by default  (cf: BZ 1195883)
+# Create deterministic archives (ie ones without timestamps).
+# Default is off because of BZ 1195883.
 %define enable_deterministic_archives 0
 
 # Enable support for GCC LTO compilation.
+# Disable if it is necessary to work around bugs in LTO.
 %define enable_lto 1
 
-# Disable the default generation of compressed debug sections.
+# Enable the compression of debug sections as default behaviour of the
+# assembler and linker.  This option is disabled for now.  The assembler and
+# linker have command line options to override the default behaviour.
 %define default_compress_debug 0
 
 # Default to read-only-relocations (relro) in shared binaries.
+# This is enabled as a security feature.
 %define default_relro 1
 
-# Disable the default generation of GNU Build notes by the assembler.
-# This has turned out to be problematic for the i686 architecture.
-# although the exact reason has not been determined.  (See BZ 1572485)
-# It also breaks building EFI binaries on AArch64, as these cannot have
-# relocations against absolute symbols.
+# Enable the default generation of GNU Build notes by the assembler.
+# This option is disabled as it has turned out to be problematic for the i686
+# architecture, although the exact reason has not been determined.  (See
+# BZ 1572485).  It also breaks building EFI binaries on AArch64, as these
+# cannot have relocations against absolute symbols.
 %define default_generate_notes 0
 
 # Enable thread support in the GOLD linker (if it is being built).  This is
@@ -66,19 +86,11 @@
 
 #----------------------------------------------------------------------------
 
-Summary: A GNU collection of binary utilities
-Name: %{?cross}binutils%{?_with_debug:-debug}
-Version: 2.30
-Release: 79%{?dist}
-License: GPLv3+
-URL: https://sourceware.org/binutils
-
 # Note - the Linux Kernel binutils releases are too unstable and contain
 # too many controversial patches so we stick with the official FSF version
 # instead.
 
 Source: https://ftp.gnu.org/gnu/binutils/binutils-%{version}.tar.xz
-
 Source2: binutils-2.19.50.0.1-output-format.sed
 
 %if %{with docs}
@@ -126,7 +138,6 @@ Patch03: binutils-2.22.52.0.1-export-demangle.h.patch
 #           order.
 Patch04: binutils-2.22.52.0.4-no-config-h-check.patch
 
-# Purpose:  Import H.J.Lu's Kernel LTO patch.
 # Lifetime: Permanent, but needs continual updating.
 # FIXME:    Try removing....
 Patch05: binutils-2.26-lto.patch
@@ -478,6 +489,19 @@ Patch76: binutils-s390-alignment-hints.patch
 # Lifetime: Fixed in 2.32
 Patch77: binutils-x86-gas-scaled-8-bit-displacements.patch
 
+# Purpose:  Allow plugin syms to mark as-needed shared libs needed.
+# Lifetime: Fixed in 2.36
+Patch78: binutils-plugin-as-needed.patch
+
+# Purpose:  Fix merging attributes in the presence of multiple
+#            same-named sections.
+# Lifetime: Fixed in 2.36
+Patch79: binutils-strip-merge.patch
+
+# Purpose:  Properlu override IR definitions
+# Lifetime: Fixed in 2.35
+Patch80: binutils-ld-IR-override.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -679,6 +703,9 @@ using libelf instead of BFD.
 %patch75 -p1
 %patch76 -p1
 %patch77 -p1
+%patch78 -p1
+%patch79 -p1
+%patch80 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1116,6 +1143,21 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Mon Nov 02 2020 Nick Clifton  <nickc@redhat.com> - 2.30-84
+- Fix problem in linker testsuite triggered by the as-needed update.  (#1886071)
+
+* Fri Oct 30 2020 Nick Clifton  <nickc@redhat.com> - 2.30-83
+- Fix merging attributes in the presence of multiple same-named sections.  (#1893197)
+
+* Wed Oct 28 2020 Nick Clifton  <nickc@redhat.com> - 2.30-82
+- Fix problem in linker testsuite triggered by the as-needed update.  (#1886071)
+
+* Fri Oct 23 2020 Nick Clifton  <nickc@redhat.com> - 2.30-81
+- Allow plugin syms to mark as-needed shared libs needed.  (#1886071)
+
+* Wed Sep 16 2020 Nick Clifton  <nickc@redhat.com> - 2.30-80
+- NVR Bump to allow rebuild.
+
 * Fri Aug 21 2020 Nick Clifton  <nickc@redhat.com> - 2.30-79
 - Fix x86 assembler's handling of non-8-bit displacements.  (#1869401)
 
