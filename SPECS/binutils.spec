@@ -2,7 +2,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 84%{?dist}
+Release: 85%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -498,9 +498,13 @@ Patch78: binutils-plugin-as-needed.patch
 # Lifetime: Fixed in 2.36
 Patch79: binutils-strip-merge.patch
 
-# Purpose:  Properlu override IR definitions
+# Purpose:  Properly override IR definitions
 # Lifetime: Fixed in 2.35
 Patch80: binutils-ld-IR-override.patch
+
+# Purpose:  Add support for Intel's TPAUSE and UNWAIT instructions.
+# Lifetime: Fixed in 2.31
+Patch81: binutils-x86-tpause.patch
 
 #----------------------------------------------------------------------------
 
@@ -706,6 +710,7 @@ using libelf instead of BFD.
 %patch78 -p1
 %patch79 -p1
 %patch80 -p1
+%patch81 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1143,6 +1148,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Tue Nov 03 2020 Nick Clifton  <nickc@redhat.com> - 2.30-85
+- Add support for the TPAUSE and UNWAIT instructions in the x86 assembler.  (#1893292)
+
 * Mon Nov 02 2020 Nick Clifton  <nickc@redhat.com> - 2.30-84
 - Fix problem in linker testsuite triggered by the as-needed update.  (#1886071)
 
