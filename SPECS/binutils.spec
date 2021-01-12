@@ -2,7 +2,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?cross}binutils%{?_with_debug:-debug}
 Version: 2.30
-Release: 85%{?dist}
+Release: 87%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -506,6 +506,10 @@ Patch80: binutils-ld-IR-override.patch
 # Lifetime: Fixed in 2.31
 Patch81: binutils-x86-tpause.patch
 
+# Purpose:  Add support for Aarch64 GNU Property notes
+# Lifetime: Fixed in 2.34
+Patch82: binutils-aarch64-properties.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -711,6 +715,7 @@ using libelf instead of BFD.
 %patch79 -p1
 %patch80 -p1
 %patch81 -p1
+%patch82 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -998,14 +1003,14 @@ $OUTPUT_FORMAT
 INPUT ( %{_libdir}/libopcodes.a -lbfd )
 EOH
 
-%else # !isnative
+%else
 # For cross-binutils we drop the documentation.
 rm -rf %{buildroot}%{_infodir}
 # We keep these as one can have native + cross binutils of different versions.
 #rm -rf {buildroot}{_prefix}/share/locale
 #rm -rf {buildroot}{_mandir}
 rm -rf %{buildroot}%{_libdir}/libiberty.a
-%endif # !isnative
+%endif
 
 # This one comes from gcc
 rm -f %{buildroot}%{_infodir}/dir
@@ -1042,7 +1047,7 @@ fi
 if [ $1 = 0 ]; then
   %{_sbindir}/alternatives --auto %{?cross}ld
 fi
-%endif # both ld.gold and ld.bfd
+%endif
 
 %if %{isnative}
 /sbin/ldconfig
@@ -1053,8 +1058,8 @@ fi
   /sbin/install-info --info-dir=%{_infodir} %{_infodir}/gprof.info.gz
   /sbin/install-info --info-dir=%{_infodir} %{_infodir}/ld.info.gz
   /sbin/install-info --info-dir=%{_infodir} %{_infodir}/standards.info.gz
-%endif # with docs
-%endif # isnative
+%endif
+%endif
 
 exit 0
 
@@ -1066,7 +1071,7 @@ if [ $1 = 0 ]; then
   %{_sbindir}/alternatives --remove %{?cross}ld %{_bindir}/%{?cross}ld.bfd
   %{_sbindir}/alternatives --remove %{?cross}ld %{_bindir}/%{?cross}ld.gold
 fi
-%endif # both ld.gold and ld.bfd
+%endif
 
 %if %{isnative}
 if [ $1 = 0 ]; then
@@ -1079,7 +1084,7 @@ if [ $1 = 0 ]; then
     /sbin/install-info --quiet --delete --info-dir=%{_infodir} %{_infodir}/standards.info.gz
   fi
 fi
-%endif # isnative
+%endif
 
 exit 0
 
@@ -1096,7 +1101,7 @@ exit 0
     /sbin/install-info --delete --info-dir=%{_infodir} %{_infodir}/ld.info.gz
     /sbin/install-info --quiet --delete --info-dir=%{_infodir} %{_infodir}/standards.info.gz
   fi
-%endif # isnative
+%endif
 
 #----------------------------------------------------------------------------
 
@@ -1110,7 +1115,7 @@ exit 0
 %ghost %{_bindir}/%{?cross}ld
 %else
 %{_bindir}/%{?cross}ld*
-%endif # both ld.gold and ld.bfd
+%endif
 
 %if %{with docs}
 %{_mandir}/man1/*
@@ -1119,20 +1124,20 @@ exit 0
 %{_infodir}/gprof.info.gz
 %{_infodir}/ld.info.gz
 %{_infodir}/standards.info.gz
-%endif # with docs
+%endif
 
 %if %{enable_shared}
 %{_libdir}/lib*.so
 %exclude %{_libdir}/libbfd.so
 %exclude %{_libdir}/libopcodes.so
-%endif # enable_shared
+%endif
 
 %if %{isnative}
 
 %if %{with docs}
 %{_infodir}/[^b]*info*
 %{_infodir}/binutils*info*
-%endif # with docs
+%endif
 
 %files devel
 %{_prefix}/include/*
@@ -1142,12 +1147,18 @@ exit 0
 
 %if %{with docs}
 %{_infodir}/bfd*info*
-%endif # with docs
+%endif
 
-%endif # isnative
+%endif
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed Nov 25 2020 Nick Clifton  <nickc@redhat.com> - 2.30-87
+- Fix bug in patch for AArch64 GNU Property notes support.  (#1889643)
+
+* Wed Nov 04 2020 Nick Clifton  <nickc@redhat.com> - 2.30-86
+- Add support for AArch64 GNU Property notes.  (#1889643)
+
 * Tue Nov 03 2020 Nick Clifton  <nickc@redhat.com> - 2.30-85
 - Add support for the TPAUSE and UNWAIT instructions in the x86 assembler.  (#1893292)
 
