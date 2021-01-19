@@ -1,8 +1,45 @@
 
+# Determine if this is a native build or a cross build.
+#
+# For a cross build add  --define "binutils_target <target>" to the command
+# line when building the rpms.
+#
+# For example:
+#  --define "binutils_target aarch64-linux-gnu"
+#
+# Cross builds will create a set of binutils executables that will run on the
+# host machine but which will create binaries suitable for running on the
+# target machine.  The cross tools will have the target name as a prefix,
+# but for compatibility with the kernel the rpms will use the target name
+# as an infix.  So for example building with the above define will create a
+# set of rpms like this:
+#
+#   binutils-aarch64-linux-gnu-2.35.1-14.fc34.x86_64.rpm
+#   binutils-aarch64-linux-gnu-debuginfo-2.35.1-14.fc34.x86_64.rpm
+#   [etc]
+#
+# and the rpms will contain files like:
+#
+#   /usr/bin/aarch64-linux-gnu-addr2line
+#   /usr/bin/aarch64-linux-gnu-ar
+#   /usr/bin/aarch64-linux-gnu-as
+#   [etc]
+
+%if 0%{!?binutils_target:1}
+%define binutils_target %{_target_platform}
+%define isnative 1
+%define enable_shared 1
+%else
+%define cross %{binutils_target}-
+%define name_cross -%{binutils_target}
+%define isnative 0
+%define enable_shared 0
+%endif
+
 Summary: A GNU collection of binary utilities
-Name: %{?cross}binutils%{?_with_debug:-debug}
+Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 87%{?dist}
+Release: 90%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -17,6 +54,7 @@ URL: https://sourceware.org/binutils
 # --with debug           Build without optimizations and without splitting
 #                         the debuginfo into a separate file.
 # --without docs         Skip building documentation.
+#                         Default is with docs, except when building a cross binutils.
 # --without testsuite    Do not run the testsuite.  Default is to run it.
 # --without gold         Disable building of the GOLD linker.
 # --with clang           To force building with the CLANG.
@@ -64,6 +102,8 @@ URL: https://sourceware.org/binutils
 %bcond_without docs
 # Default: Always run the testsuite.
 %bcond_without testsuite
+# Default: Build the gold linker.
+%bcond_without gold
 
 %if %{with bootstrap}
 %undefine with_docs
@@ -72,16 +112,6 @@ URL: https://sourceware.org/binutils
 
 %if %{with debug}
 %undefine with_testsuite
-%endif
-
-%if 0%{!?binutils_target:1}
-%define binutils_target %{_target_platform}
-%define isnative 1
-%define enable_shared 1
-%else
-%define cross %{binutils_target}-
-%define isnative 0
-%define enable_shared 0
 %endif
 
 #----------------------------------------------------------------------------
@@ -506,15 +536,25 @@ Patch80: binutils-ld-IR-override.patch
 # Lifetime: Fixed in 2.31
 Patch81: binutils-x86-tpause.patch
 
-# Purpose:  Add support for Aarch64 GNU Property notes
+# Purpose:  Add support for AArch64 GNU Property notes
 # Lifetime: Fixed in 2.34
 Patch82: binutils-aarch64-properties.patch
+
+# Purpose:  Fix the version selected when merging common symbols
+#            and normal symbols.
+# Lifetime: Fixed in 2.36
+Patch83: binutils-common-sym-versioning.patch
 
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
+BuildRequires: autoconf automake
 
+%if %{with gold}
 %define gold_arches %{ix86} x86_64 %{arm} aarch64 %{power64} s390x
+%else
+%define gold_arches none
+%endif
 
 %if %{with bootstrap}
 %define build_gold      no
@@ -716,6 +756,7 @@ using libelf instead of BFD.
 %patch80 -p1
 %patch81 -p1
 %patch82 -p1
+%patch83 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1119,11 +1160,13 @@ exit 0
 
 %if %{with docs}
 %{_mandir}/man1/*
+%if %{isnative}
 %{_infodir}/as.info.gz
 %{_infodir}/binutils.info.gz
 %{_infodir}/gprof.info.gz
 %{_infodir}/ld.info.gz
 %{_infodir}/standards.info.gz
+%endif
 %endif
 
 %if %{enable_shared}
@@ -1153,6 +1196,16 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Mon Jan 1 2021 Nick Clifton  <nickc@redhat.com> - 2.30-90
+- NVR bump in order to regain access to gating test results.
+
+* Wed Dec 09 2020 Nick Clifton  <nickc@redhat.com> - 2.30-89
+- Fix snafu preventing the building of the GOLD linekr.
+
+* Wed Dec 09 2020 Nick Clifton  <nickc@redhat.com> - 2.30-88
+- Fix versioning when merging common and normal symbols.  (#1904942)
+- Add cross binutils support.
+    
 * Wed Nov 25 2020 Nick Clifton  <nickc@redhat.com> - 2.30-87
 - Fix bug in patch for AArch64 GNU Property notes support.  (#1889643)
 
