@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 92%{?dist}
+Release: 93%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -1215,6 +1215,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Thu Feb 18 2021 Nick Clifton  <nickc@redhat.com> - 2.30-93
+- Fix merging ppc64le notes.  (#1928936)
+
 * Thu Feb 18 2021 Nick Clifton  <nickc@redhat.com> - 2.30-92
 - Fix merging ppc64le notes.  (#1928936)
 
