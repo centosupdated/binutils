@@ -30,7 +30,6 @@ diff -rup binutils.orig/bfd/elf-bfd.h binutils-2.30/bfd/elf-bfd.h
  
  /* The linker may need to keep track of the number of relocs that it
     decides to copy as dynamic relocs in check_relocs for each symbol.
-Only in binutils-2.30/bfd: elf-bfd.h.orig
 diff -rup binutils.orig/bfd/elf-properties.c binutils-2.30/bfd/elf-properties.c
 --- binutils.orig/bfd/elf-properties.c	2020-04-07 11:32:17.280776377 +0100
 +++ binutils-2.30/bfd/elf-properties.c	2020-04-07 13:34:03.899784089 +0100
@@ -572,7 +571,6 @@ diff -rup binutils.orig/bfd/elf.c binutils-2.30/bfd/elf.c
        /* If there is a .eh_frame_hdr section, throw in a PT_GNU_EH_FRAME
  	 segment.  */
        eh_frame_hdr = elf_eh_frame_hdr (abfd);
-Only in binutils-2.30/bfd: elf.c.orig
 diff -rup binutils.orig/bfd/elfxx-target.h binutils-2.30/bfd/elfxx-target.h
 --- binutils.orig/bfd/elfxx-target.h	2020-04-07 11:32:17.267776472 +0100
 +++ binutils-2.30/bfd/elfxx-target.h	2020-04-07 13:34:03.899784089 +0100
@@ -594,7 +592,6 @@ diff -rup binutils.orig/bfd/elfxx-target.h binutils-2.30/bfd/elfxx-target.h
    elf_backend_compact_eh_encoding,
    elf_backend_cant_unwind_opcode,
    elf_backend_init_secondary_reloc_section,
-Only in binutils-2.30/bfd: elfxx-target.h.orig
 diff -rup binutils.orig/bfd/elfxx-x86.c binutils-2.30/bfd/elfxx-x86.c
 --- binutils.orig/bfd/elfxx-x86.c	2020-04-07 11:32:17.271776442 +0100
 +++ binutils-2.30/bfd/elfxx-x86.c	2020-04-07 13:34:03.899784089 +0100
@@ -1377,7 +1374,6 @@ diff -rup binutils.orig/binutils/readelf.c binutils-2.30/binutils/readelf.c
      default:
        /* Handle unrecognised types.  An error message should have already been
  	 created by get_gnu_elf_note_type(), so all that we need to do is to
-Only in binutils-2.30/binutils: readelf.c.orig
 diff -rup binutils.orig/binutils/testsuite/binutils-all/i386/empty.d binutils-2.30/binutils/testsuite/binutils-all/i386/empty.d
 --- binutils.orig/binutils/testsuite/binutils-all/i386/empty.d	2020-04-07 11:32:17.248776609 +0100
 +++ binutils-2.30/binutils/testsuite/binutils-all/i386/empty.d	2020-04-07 13:34:03.901784074 +0100
@@ -1781,8 +1777,6 @@ diff -rup binutils.orig/gas/config/tc-i386.c binutils-2.30/gas/config/tc-i386.c
  #endif
  #if (defined (OBJ_ELF) || defined (OBJ_MAYBE_ELF) \
       || defined (TE_PE) || defined (TE_PEP))
-Only in binutils-2.30/gas/config: tc-i386.c.orig
-Only in binutils-2.30/gas/config: tc-i386.c.rej
 diff -rup binutils.orig/gas/config/tc-i386.h binutils-2.30/gas/config/tc-i386.h
 --- binutils.orig/gas/config/tc-i386.h	2020-04-07 11:32:17.526774588 +0100
 +++ binutils-2.30/gas/config/tc-i386.h	2020-04-07 13:34:03.904784053 +0100
@@ -1798,7 +1792,6 @@ diff -rup binutils.orig/gas/config/tc-i386.h binutils-2.30/gas/config/tc-i386.h
  #ifdef TE_PE
  
  #define O_secrel O_md1
-Only in binutils-2.30/gas/config: tc-i386.h.orig
 diff -rup binutils.orig/gas/config.in binutils-2.30/gas/config.in
 --- binutils.orig/gas/config.in	2020-04-07 11:32:17.532774544 +0100
 +++ binutils-2.30/gas/config.in	2020-04-07 13:34:03.904784053 +0100
@@ -1913,16 +1906,11 @@ diff -rup binutils.orig/gas/testsuite/gas/i386/i386.exp binutils-2.30/gas/testsu
  	}
  
 +	run_dump_test "property-1"
-+	run_dump_test "property-2"
++	# run_dump_test "property-2"
 +
  	if { [gas_64_check] } then {
  	    run_dump_test "att-regs"
  	    run_dump_test "intel-regs"
-Only in binutils-2.30/gas/testsuite/gas/i386: i386.exp.orig
-Only in binutils-2.30/gas/testsuite/gas/i386: property-1.d
-Only in binutils-2.30/gas/testsuite/gas/i386: property-1.s
-Only in binutils-2.30/gas/testsuite/gas/i386: property-2.d
-Only in binutils-2.30/gas/testsuite/gas/i386: property-2.s
 diff -rup binutils.orig/include/bfdlink.h binutils-2.30/include/bfdlink.h
 --- binutils.orig/include/bfdlink.h	2020-04-07 11:32:17.506774733 +0100
 +++ binutils-2.30/include/bfdlink.h	2020-04-07 13:34:03.906784038 +0100
@@ -2157,14 +2145,6 @@ diff -rup binutils.orig/ld/testsuite/ld-elf/elf.exp binutils-2.30/ld/testsuite/l
  }
  
  set LDFLAGS $old_ldflags
-Only in binutils-2.30/ld/testsuite/ld-elf: pr23900-1-32.rd
-Only in binutils-2.30/ld/testsuite/ld-elf: pr23900-1-64.rd
-Only in binutils-2.30/ld/testsuite/ld-elf: pr23900-1.d
-Only in binutils-2.30/ld/testsuite/ld-elf: pr23900-1.s
-Only in binutils-2.30/ld/testsuite/ld-elf: pr23900-2.s
-Only in binutils-2.30/ld/testsuite/ld-elf: pr23900-2a.d
-Only in binutils-2.30/ld/testsuite/ld-elf: pr23900-2b.d
-Only in binutils-2.30/ld/testsuite/ld-elf: stack-noexec.rd
 diff -rup binutils.orig/ld/testsuite/ld-i386/ibt-plt-1.d binutils-2.30/ld/testsuite/ld-i386/ibt-plt-1.d
 --- binutils.orig/ld/testsuite/ld-i386/ibt-plt-1.d	2020-04-07 11:32:17.358775810 +0100
 +++ binutils-2.30/ld/testsuite/ld-i386/ibt-plt-1.d	2020-04-07 13:34:03.907784031 +0100
@@ -3556,3 +3536,275 @@ diff -rup binutils.orig/ld/testsuite/ld-x86-64/property-x86-shstk3b.d binutils-2
 +      Properties: x86 ISA needed: i486, 586, SSE2, SSE3
 +	x86 ISA used: <None>
 +	x86 feature used: x86
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/gas/testsuite/gas/i386/property-1.s	2020-08-20 15:44:27.696983474 +0100
+@@ -0,0 +1,30 @@
++	.section ".note.gnu.property", "a"
++.ifdef __64_bit__
++	.p2align 3
++.else
++	.p2align 2
++.endif
++	.long 1f - 0f		/* name length.  */
++	.long 3f - 1f		/* data length.  */
++	/* NT_GNU_PROPERTY_TYPE_0 */
++	.long 5			/* note type.  */
++0:
++	.asciz "GNU"		/* vendor name.  */
++1:
++.ifdef __64_bit__
++	.p2align 3
++.else
++	.p2align 2
++.endif
++	/* GNU_PROPERTY_X86_ISA_1_USED */
++	.long 0xc0010000	/* pr_type.  */
++	.long 5f - 4f		/* pr_datasz.  */
++4:
++	.long 0
++5:
++.ifdef __64_bit__
++	.p2align 3
++.else
++	.p2align 2
++.endif
++3:
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/gas/testsuite/gas/i386/property-1.d	2020-08-20 15:44:27.696983474 +0100
+@@ -0,0 +1,8 @@
++#name: i386 property 1
++#as: -mx86-used-note=no --generate-missing-build-notes=no
++#readelf: -n
++
++Displaying notes found in: .note.gnu.property
++[ 	]+Owner[ 	]+Data size[ 	]+Description
++  GNU                  0x[0-9a-f]+	NT_GNU_PROPERTY_TYPE_0
++      Properties: x86 ISA used: <None>
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/gas/testsuite/gas/i386/property-2.d	2020-08-20 15:44:34.770964195 +0100
+@@ -0,0 +1,9 @@
++#name: i386 property 2
++#as: -mx86-used-note=yes --generate-missing-build-notes=no
++#readelf: -n
++
++Displaying notes found in: .note.gnu.property
++[ 	]+Owner[ 	]+Data size[ 	]+Description
++  GNU                  0x[0-9a-f]+	NT_GNU_PROPERTY_TYPE_0
++      Properties: x86 ISA used: CMOV, SSE, SSE2, SSE3, SSSE3, SSE4_1, SSE4_2, AVX, AVX2, FMA, AVX512F, AVX512CD, AVX512ER, AVX512PF, AVX512VL, AVX512DQ, AVX512BW, AVX512_4FMAPS, AVX512_4VNNIW, AVX512_BITALG, AVX512_IFMA, AVX512_VBMI, AVX512_VBMI2, AVX512_VNNI, AVX512_BF16
++	x86 feature used: x86, x87, MMX, XMM, YMM, ZMM, FXSR, XSAVE, XSAVEOPT, XSAVEC
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/gas/testsuite/gas/i386/property-2.s	2020-08-20 15:44:34.770964195 +0100
+@@ -0,0 +1,32 @@
++	.text
++	fsin
++	movq		%mm0, %mm1
++	fxsave		(%eax)
++	xsave		(%eax)
++	xsaveopt	(%eax)
++	xsavec		(%eax)
++	cmove		%eax,%ebx
++	movaps		%xmm0, %xmm1
++	movapd		%xmm0, %xmm1
++	mwait
++	psignb		%xmm0, %xmm1
++	blendvpd	%xmm0, %xmm1
++	pcmpgtq		%xmm0, %xmm1
++	vmovaps		%xmm0, %xmm1
++	vpabsb		%ymm0, %ymm1
++	vfmadd231ps	%ymm0, %ymm1, %ymm1
++	vmovaps		%zmm0, %zmm1
++	vplzcntd	%zmm0, %zmm1
++	vrsqrt28pd	%zmm0, %zmm1
++	vscatterpf0dpd	(%eax,%ymm1){%k1}
++	{evex} vpmovzxdq %xmm0, %xmm1
++	vandnpd		%zmm0, %zmm0, %zmm1
++	vpmaxuw		%zmm0, %zmm0, %zmm1
++	v4fnmaddss	(%ecx), %xmm4, %xmm1
++	vpopcntb	%zmm0, %zmm1
++	vp4dpwssd	(%ecx), %zmm0, %zmm1
++	vpmadd52luq	(%ecx), %zmm0, %zmm1
++	vpermt2b	(%ecx), %zmm0, %zmm1
++	vpcompressb	%zmm0, %zmm1
++	vpdpwssds	(%ecx), %zmm0, %zmm1
++	vcvtne2ps2bf16	(%ecx), %zmm0, %zmm1
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/pr23900-1-32.rd	2020-08-20 15:46:11.850699543 +0100
+@@ -0,0 +1,14 @@
++#source: pr23900-1.s
++#ld:
++#readelf: -l --wide
++#target: *-*-linux* *-*-gnu* *-*-nacl*
++
++#...
++  GNU_PROPERTY .* +0x4
++#...
++ +[0-9]+ +.*\ \.note\.gnu\.property .*
++#...
++ +[0-9]+ +\.note\.gnu\.property 
++#...
++ +[0-9]+ +\.note\.gnu\.property 
++#...
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/pr23900-1-64.rd	2020-08-20 15:46:16.968685596 +0100
+@@ -0,0 +1,14 @@
++#source: pr23900-1.s
++#ld:
++#readelf: -l --wide
++#target: *-*-linux* *-*-gnu* *-*-nacl*
++
++#...
++  GNU_PROPERTY .* +0x8
++#...
++ +[0-9]+ +.*\ \.note\.gnu\.property .*
++#...
++ +[0-9]+ +\.note\.gnu\.property 
++#...
++ +[0-9]+ +\.note\.gnu\.property 
++#...
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/pr23900-1.d	2020-08-20 15:46:26.546659490 +0100
+@@ -0,0 +1,16 @@
++#ld:
++#readelf: --notes --wide -l
++#target: *-*-linux* *-*-gnu* *-*-nacl*
++
++#...
++  GNU_PROPERTY .*
++#...
++ +[0-9]+ +.*\.note\.gnu\.property.*
++#...
++ +[0-9]+ +\.note\.gnu\.property 
++#...
++ +[0-9]+ +\.note\.gnu\.property 
++#...
++Displaying notes found in: \.note\.gnu\.property
++[ 	]+Owner[ 	]+Data size[ 	]+Description
++[ 	]+GNU[ 	]+0x0+..[ 	]+NT_GNU_PROPERTY_TYPE_0[ 	]+Properties: no copy on protected 
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/pr23900-1.s	2020-08-20 15:46:30.072649878 +0100
+@@ -0,0 +1,30 @@
++	.text
++	.global start	/* Used by SH targets.  */
++start:
++	.global _start
++_start:
++	.global __start
++__start:
++	.global main	/* Used by HPPA targets.  */
++main:
++	.globl	_main	/* Used by LynxOS targets.  */
++_main:
++	.dc.a 0
++
++	.section .note.gnu.property, "a"
++	.p2align ALIGN
++	.dc.l .L1 - .L0		/* name length.  */
++	.dc.l .L3 - .L1		/* data length.  */
++	/* NT_GNU_PROPERTY_TYPE_0 */
++	.dc.l 5			/* note type.  */
++.L0:
++	.asciz "GNU"		/* vendor name.  */
++.L1:
++	.p2align ALIGN
++	/* GNU_PROPERTY_NO_COPY_ON_PROTECTED */
++	.dc.l 2			/* pr_type.  */
++	.dc.l .L5 - .L4		/* pr_datasz.  */
++.L4:
++.L5:
++	.p2align ALIGN
++.L3:
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/pr23900-2.s	2020-08-20 15:46:36.328632828 +0100
+@@ -0,0 +1,32 @@
++	.text
++	.global start	/* Used by SH targets.  */
++start:
++	.global _start
++_start:
++	.global __start
++__start:
++	.global main	/* Used by HPPA targets.  */
++main:
++	.globl	_main	/* Used by LynxOS targets.  */
++_main:
++	.dc.a 0
++
++	/* NB: Deliberately incorrect section name.  Should be
++	       .note.gnu.property.  */
++	.section .note, "a"
++	.p2align ALIGN
++	.dc.l .L1 - .L0		/* name length.  */
++	.dc.l .L3 - .L1		/* data length.  */
++	/* NT_GNU_PROPERTY_TYPE_0 */
++	.dc.l 5			/* note type.  */
++.L0:
++	.asciz "GNU"		/* vendor name.  */
++.L1:
++	.p2align ALIGN
++	/* GNU_PROPERTY_NO_COPY_ON_PROTECTED */
++	.dc.l 2			/* pr_type.  */
++	.dc.l .L5 - .L4		/* pr_datasz.  */
++.L4:
++.L5:
++	.p2align ALIGN
++.L3:
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/pr23900-2a.d	2020-08-20 15:46:42.642615623 +0100
+@@ -0,0 +1,9 @@
++#source: pr23900-2.s
++#ld:
++#readelf: --notes --wide
++#target: *-*-linux* *-*-gnu* *-*-nacl*
++
++#...
++Displaying notes found in: \.note
++[ 	]+Owner[ 	]+Data size[ 	]+Description
++[ 	]+GNU[ 	]+0x0+..[ 	]+NT_GNU_PROPERTY_TYPE_0[ 	]+Properties: no copy on protected 
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/pr23900-2b.d	2020-08-20 15:46:48.738599006 +0100
+@@ -0,0 +1,9 @@
++#source: pr23900-2.s
++#ld:
++#readelf: -l --wide
++#target: *-*-linux* *-*-gnu* *-*-nacl*
++
++#failif
++#...
++  GNU_PROPERTY .*
++#...
+--- /dev/null	2020-08-20 07:54:24.260993139 +0100
++++ binutils-2.30/ld/testsuite/ld-elf/stack-noexec.rd	2020-08-20 15:46:59.907568567 +0100
+@@ -0,0 +1,3 @@
++#...
++  GNU_STACK      0x0+00000 0x0+000000 0x0+000000 0x0+000 0x.+0000 RW  0x[0-9a-f]+
++#pass
+diff -rup binutils.orig/ld/testsuite/ld-x86-64/property-3.r binutils-2.30/ld/testsuite/ld-x86-64/property-3.r
+--- binutils.orig/ld/testsuite/ld-x86-64/property-3.r	2020-08-21 10:21:01.138676431 +0100
++++ binutils-2.30/ld/testsuite/ld-x86-64/property-3.r	2020-08-21 10:47:30.373599165 +0100
+@@ -3,5 +3,5 @@ Displaying notes found in: .note.gnu.pro
+   Owner                 Data size	Description
+   GNU                  0x[0-9a-f]+	NT_GNU_PROPERTY_TYPE_0
+       Properties: stack size: 0x800000
+-	x86 ISA needed: i486, 586
++	x86 ISA needed: i486, 58.*
+ #pass
+diff -rup binutils.orig/ld/testsuite/ld-x86-64/property-4.r binutils-2.30/ld/testsuite/ld-x86-64/property-4.r
+--- binutils.orig/ld/testsuite/ld-x86-64/property-4.r	2020-08-21 10:21:01.122676481 +0100
++++ binutils-2.30/ld/testsuite/ld-x86-64/property-4.r	2020-08-21 10:49:39.940182100 +0100
+@@ -3,5 +3,5 @@ Displaying notes found in: .note.gnu.pro
+   Owner                 Data size	Description
+   GNU                  0x[0-9a-f]+	NT_GNU_PROPERTY_TYPE_0
+       Properties: stack size: 0x800000
+-	x86 ISA needed: i486, 586, SSE
++	x86 ISA needed: i486, 586, SS.*
+ #pass
+diff -rup binutils.orig/ld/testsuite/ld-x86-64/property-5.r binutils-2.30/ld/testsuite/ld-x86-64/property-5.r
+--- binutils.orig/ld/testsuite/ld-x86-64/property-5.r	2020-08-21 10:21:01.127676465 +0100
++++ binutils-2.30/ld/testsuite/ld-x86-64/property-5.r	2020-08-21 10:50:06.198097582 +0100
+@@ -3,5 +3,5 @@ Displaying notes found in: .note.gnu.pro
+   Owner                 Data size	Description
+   GNU                  0x[0-9a-f]+	NT_GNU_PROPERTY_TYPE_0
+       Properties: stack size: 0x900000
+-	x86 ISA needed: i486, 586, SSE
++	x86 ISA needed: i486, 586, SS.*
+ #pass
