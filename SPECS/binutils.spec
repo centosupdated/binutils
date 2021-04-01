@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 93%{?dist}
+Release: 98%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -117,6 +117,11 @@ URL: https://sourceware.org/binutils
 %if %{with debug}
 %undefine with_testsuite
 %endif
+
+# BZ 1924068.  Since applications that use the BFD library are
+# required to link against the static version, ensure that it retains
+# its debug informnation.
+%undefine __brp_strip_static_archive
 
 #----------------------------------------------------------------------------
 
@@ -553,6 +558,22 @@ Patch83: binutils-common-sym-versioning.patch
 # Lifetime: Fixed in 2.37
 Patch84: binutils-ppc64le-note-merge.patch
 
+# Purpose:  Another fix for weak symbol handling with LTO.
+# Lifetime: Fixed in 2.36
+Patch85: binutils-plugin-as-needed-2.patch
+
+# Purpose:  Fix a potential vulnerability involing symlink overwriting.
+# Lifetime: Fixed in 2.37
+Patch86: binutils-CVE-2021-20197.patch
+
+# Purpose:  Fix copy relocs that refer to weak aliases
+# Lifetime: Fixed in 2.35
+Patch87: binutils-mark-all-weak-aliases.patch
+
+# Purpose:  Enable support for ARMv8.6 ISA.
+# Lifetime: Fixed in 2.36
+Patch88: binutils-aarch64-armv8.6-support.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -766,6 +787,10 @@ using libelf instead of BFD.
 %patch82 -p1
 %patch83 -p1
 %patch84 -p1
+%patch85 -p1
+%patch86 -p1
+%patch87 -p1
+%patch88 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1215,6 +1240,21 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed Mar 24 2021 Nick Clifton  <nickc@redhat.com> - 2.30-98
+- Do not strip the static BFD library.  (#1924068)
+
+* Tue Mar 23 2021 Nick Clifton  <nickc@redhat.com> - 2.30-97
+- Enable support for ARM v8.6 ISA.  (#1875912)
+
+* Fri Mar 19 2021 Nick Clifton  <nickc@redhat.com> - 2.30-96
+- Fix problems involving copy relocs that refer to weak aliases.  (#1935785)
+
+* Thu Mar 18 2021 Nick Clifton  <nickc@redhat.com> - 2.30-95
+- Fix CVE involivng overwriting symlinks.  (#1920642)
+
+* Thu Mar 18 2021 Nick Clifton  <nickc@redhat.com> - 2.30-94
+- Fix LTO and weak symbols again.  (#1930988)
+
 * Thu Feb 18 2021 Nick Clifton  <nickc@redhat.com> - 2.30-93
 - Fix merging ppc64le notes.  (#1928936)
 
