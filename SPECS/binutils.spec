@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 98%{?dist}
+Release: 99%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -1240,6 +1240,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Thu Mar 25 2021 Nick Clifton  <nickc@redhat.com> - 2.30-99
+- Fix bug in previous patch to enable support for ARM v8.6 ISA.  (#1875912)
+
 * Wed Mar 24 2021 Nick Clifton  <nickc@redhat.com> - 2.30-98
 - Do not strip the static BFD library.  (#1924068)
 
