@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 102%{?dist}
+Release: 104%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -575,6 +575,14 @@ Patch87: binutils-mark-all-weak-aliases.patch
 # Lifetime: Fixed in 2.36
 Patch88: binutils-CVE-2021-3487.patch
 
+# Purpose:  Fix illegal memory access when parsing corrupt ELF files.
+# Lifetime: Fixed in 2.36
+Patch89: binutils-CVE-2020-35448.patch
+
+# Purpose: Fixed heap-based buffer overflow in _bfd_elf_slurp_secondary_reloc_section.
+# Lifetime: Fixed in 2.36
+Patch90: binutils-CVE-2021-20284.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -800,6 +808,8 @@ using libelf instead of BFD.
 %patch86 -p1
 %patch87 -p1
 %patch88 -p1
+%patch89 -p1
+%patch90 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1249,6 +1259,12 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed May 19 2021 Nick Clifton  <nickc@redhat.com> - 2.30-104
+- Fix heap-based buffer overflow in _bfd_elf_slurp_secondary_reloc_section. (#1961526)
+
+* Tue May 04 2021 Nick Clifton  <nickc@redhat.com> - 2.30-103
+- Fix an illegal memory access when parsing a corrupt ELF file.  (#1953659)
+
 * Mon Apr 26 2021 Nick Clifton  <nickc@redhat.com> - 2.30-102
 - Bump NVR to allow rebuild against binutils-2.30-101.
 
