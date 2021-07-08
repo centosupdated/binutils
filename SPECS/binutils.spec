@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 104%{?dist}
+Release: 108%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -583,6 +583,14 @@ Patch89: binutils-CVE-2020-35448.patch
 # Lifetime: Fixed in 2.36
 Patch90: binutils-CVE-2021-20284.patch
 
+# Purpose: Fixed the handling of relocations against discarded sections.
+# Lifetime: Fixed in 2.34
+Patch91: binutils-clearing-discarded-relocs.patch
+
+# Purpose: Fix the GOLD linker's generation of .note.gnu.property sections for x86.
+# Lifetime: Fixed in 2.37 (maybe)
+Patch92: binutils-gold-i386-gnu-property-notes.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -810,6 +818,8 @@ using libelf instead of BFD.
 %patch88 -p1
 %patch89 -p1
 %patch90 -p1
+%patch91 -p1
+%patch92 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1259,6 +1269,15 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed Jul 07 2021 Nick Clifton  <nickc@redhat.com> - 2.30-108
+- Fix thinko in previous delta.  (#1970961)
+
+* Wed Jun 23 2021 Nick Clifton  <nickc@redhat.com> - 2.30-107
+- Fix the GOLD linker's generation of .note.gnu.property sections for x86.  (#1970961)
+
+* Tue Jun 15 2021 Nick Clifton  <nickc@redhat.com> - 2.30-105
+- Fix the handling of relocations against discarded sections.  (#1969775)
+
 * Wed May 19 2021 Nick Clifton  <nickc@redhat.com> - 2.30-104
 - Fix heap-based buffer overflow in _bfd_elf_slurp_secondary_reloc_section. (#1961526)
 
