@@ -54,7 +54,7 @@ Version: 2.27
 # Note: The Release string *must* be different from that used by any of the
 # devtoolset binutils associated with this release.  That is why ".base"
 # has been appended here.  See BZ 1337617 for more details.
-Release: 44.base%{?dist}
+Release: 44.base%{?dist}.1
 License: GPLv3+
 Group: Development/Tools
 URL: http://sources.redhat.com/binutils
@@ -379,6 +379,9 @@ Patch62: binutils-x86-JCC-Erratum.patch
 # Lifetime: Fixed in 2.35 
 Patch63: binutils-copy-multiple-relocs.patch
 
+# Purpose: Add options to control the display of multibyte characters.  CVE 2021-42574
+# Lifetime: Fixed in 2.38 (maybe)
+Patch64: binutils.unicode.patch
 
 # Purpose:  A *temporary* patch to disable the generation of
 #           R_X86_64_GOTPCRELX and R_X86_64_REX_GETPCRELX relocations by the
@@ -398,8 +401,6 @@ Patch998: binutils-2.27-suppress-R_X86_64_GOTPCRELX.patch
 # Lifetime: Delete in NEXT release.
 Patch999: binutils-SUPPRESS-PPC-TLBIE-CHECK.patch
 
-#CentOS armhfp
-Patch9999: binutils-armhfp-fix.patch
 #---------------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -583,14 +584,12 @@ using libelf instead of BFD.
 %patch61 -p1
 %patch62 -p1
 %patch63 -p1
+%patch64 -p1
 
 # TEMPORARY patches.
 %patch998 -p1
 %patch999 -p1
 
-%ifarch %{arm}
-%patch9999 -p1
-%endif
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 
 # On ppc64 and aarch64, we might use 64KiB pages
@@ -997,6 +996,9 @@ exit 0
 
 #---------------------------------------------------------------------------------
 %changelog
+* Fri Oct 22 2021 Nick Clifton  <nickc@redhat.com> - 2.27-44.base.1
+- Add ability to control the display of unicode characters.  (#2009168)
+
 * Thu Feb 13 2020 Nick Clifton  <nickc@redhat.com> 2.27-44.base
 - Allow the BFD library to handle the copying of files which contain secondary reloc sections.  (#1785294)
 - Implement assembler workaround for Intel JCC microcode bug.  (#1778892)
