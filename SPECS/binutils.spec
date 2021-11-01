@@ -401,6 +401,8 @@ Patch998: binutils-2.27-suppress-R_X86_64_GOTPCRELX.patch
 # Lifetime: Delete in NEXT release.
 Patch999: binutils-SUPPRESS-PPC-TLBIE-CHECK.patch
 
+#CentOS armhfp
+Patch9999: binutils-armhfp-fix.patch
 #---------------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -590,6 +592,9 @@ using libelf instead of BFD.
 %patch998 -p1
 %patch999 -p1
 
+%ifarch %{arm}
+%patch9999 -p1
+%endif
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 
 # On ppc64 and aarch64, we might use 64KiB pages
