@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 108%{?dist}
+Release: 110%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -591,6 +591,14 @@ Patch91: binutils-clearing-discarded-relocs.patch
 # Lifetime: Fixed in 2.37 (maybe)
 Patch92: binutils-gold-i386-gnu-property-notes.patch
 
+# Purpose: Fix problems with the binutils-plugin-as-needed.patch
+# Lifetime: Fixed in 2.37
+Patch93: binutils-plugin-as-needed-correct.patch
+
+# Purpose:  Add support for the arch14 extensions to the s390x architecture.
+# Lifetime: Fixed in 2.37
+Patch94: binutils-s390x-arch14.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -820,6 +828,8 @@ using libelf instead of BFD.
 %patch90 -p1
 %patch91 -p1
 %patch92 -p1
+%patch93 -p1
+%patch94 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1269,6 +1279,12 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed Sep 29 2021 Nick Clifton  <nickc@redhat.com> - 2.30-110
+- Add support for the arch14 extensions to the s390x architecture.  (#1984819)
+
+* Wed Sep 29 2021 Nick Clifton  <nickc@redhat.com> - 2.30-109
+- Fix problems introduced by the plugin-as-needed patch.  (#2005412)
+
 * Wed Jul 07 2021 Nick Clifton  <nickc@redhat.com> - 2.30-108
 - Fix thinko in previous delta.  (#1970961)
 
