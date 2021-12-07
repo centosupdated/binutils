@@ -39,7 +39,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.35.2
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -385,6 +385,10 @@ Patch47: binutils-gold-i386-gnu-property-notes.patch
 #            by gas contains the current working directory.
 # Lifetime: Fixed in 2.38
 Patch48: binutils-dwarf-5-dir0.patch
+
+# Purpose: Add options to control the display of multibyte characters.  CVE 2021-42574
+# Lifetime: Fixed in 2.38 (maybe)
+Patch49: binutils.unicode.patch
 
 #----------------------------------------------------------------------------
 
@@ -971,6 +975,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Mon Oct 25 2021 Nick Clifton  <nickc@redhat.com> - 2.32.2-10
+- Add ability to control the display of unicode characters.  (#2009190)
+
 * Mon Aug 16 2021 Nick Clifton  <nickc@redhat.com> - 2.32.2-9
 - Add another s390x arch 14 instruction.  (#1898533)
 
