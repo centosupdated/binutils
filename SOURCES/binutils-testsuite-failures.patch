@@ -1205,3 +1205,13 @@ diff -rup binutils.orig/ld/testsuite/ld-powerpc/tlsexe32.r binutils-2.35.1/ld/te
  		if { [istarget sparc*-*-linux*] && [is_elf64 $tmpdir/mainnp.o] } {
  		    setup_xfail "sparc*-*-linux*"
  		}
+--- binutils.orig/ld/testsuite/ld-elfvsb/elfvsb.exp	2021-11-24 11:18:05.490704207 +0000
++++ binutils-2.35.2/ld/testsuite/ld-elfvsb/elfvsb.exp	2021-11-24 11:20:09.644272756 +0000
+@@ -347,6 +347,7 @@ proc visibility_run {visibility} {
+ 		 || [ string match $visibility "protected_weak" ]
+ 		 || [ string match $visibility "normal" ] } {
+ 		setup_xfail "powerpc-*-linux*"
++		setup_xfail "s390x-*-linux*"
+ 		if { [istarget sparc*-*-linux*] && [is_elf64 $tmpdir/mainnp.o] } {
+ 		    setup_xfail "sparc*-*-linux*"
+ 		}

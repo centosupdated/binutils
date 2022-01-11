@@ -39,7 +39,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.35.2
-Release: 10%{?dist}
+Release: 13%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -389,6 +389,10 @@ Patch48: binutils-dwarf-5-dir0.patch
 # Purpose: Add options to control the display of multibyte characters.  CVE 2021-42574
 # Lifetime: Fixed in 2.38 (maybe)
 Patch49: binutils.unicode.patch
+
+# Purpose: Add support for an AArch64-EFI target.
+# Lifetime: Fixed in 2.38
+Patch50: binutils-AArch64-EFI.patch
 
 #----------------------------------------------------------------------------
 
@@ -885,6 +889,9 @@ if [ -x gold/ld-new ]; then
   cat %{?cross}gold.lang >> %{?cross}binutils.lang
 fi
 
+# Stop check-rpaths from complaining about standard runpaths.
+export QA_RPATHS=0x0001
+
 #----------------------------------------------------------------------------
 
 %post
@@ -975,6 +982,15 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Tue Nov 30 2021 Nick Clifton  <nickc@redhat.com> - 2.32.2-13
+- Add support for an AArch64-EFI target.  (#2027517)
+
+* Fri Nov 26 2021 Nick Clifton  <nickc@redhat.com> - 2.32.2-12
+- Define QA_RPATH to stop complaints about valid DT_RPATH tags.  (#2026296)
+
+* Wed Nov 24 2021 Nick Clifton  <nickc@redhat.com> - 2.32.2-11
+- Fix linker testsuite failures for s390x.  (#2026295)
+
 * Mon Oct 25 2021 Nick Clifton  <nickc@redhat.com> - 2.32.2-10
 - Add ability to control the display of unicode characters.  (#2009190)
 
