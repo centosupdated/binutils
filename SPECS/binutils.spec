@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 112%{?dist}
+Release: 113%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -607,6 +607,10 @@ Patch95: binutils.unicode.patch
 # Lifetime: Fixed in 2.37
 Patch96: binutils-undefined-unversioned-symbols.patch
 
+# Purpose: When searching for plugins, do not complain if incompatible ones are found.
+# Lifetime: Fixed in 2.35
+Patch97: binutils-plugin-error.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -840,6 +844,7 @@ using libelf instead of BFD.
 %patch94 -p1
 %patch95 -p1
 %patch96 -p1
+%patch97 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1289,6 +1294,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed Jan 19 2022 Nick Clifton  <nickc@redhat.com> - 2.30-113
+- When searching for plugins, do not complain if incompatible ones are found.  (#2039117)
+
 * Thu Dec 09 2021 Nick Clifton  <nickc@redhat.com> - 2.30-112
 - Make undefined unversioned dynamic symbols global rather than local.  (#2005176)
 
