@@ -39,7 +39,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.35.2
-Release: 14%{?dist}
+Release: 17%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -397,6 +397,10 @@ Patch50: binutils-AArch64-EFI.patch
 # Purpose: Add support for x86 AMX instructionst.
 # Lifetime: Fixed in 2.37
 Patch51: binutils-x86-AMX-insns.patch
+
+# Purpose:  Fix ccache test failure introduced with 2.37
+# Lifetime: Fixed in 2.38.
+Patch52: binutils-gas-Use-the-directory-name-in-.file-0.patch
 
 #----------------------------------------------------------------------------
 
@@ -945,8 +949,8 @@ exit 0
 %license COPYING COPYING3 COPYING3.LIB COPYING.LIB
 %doc README
 %{_bindir}/%{?cross}[!l]*
-# %%verify(symlink) does not work for some reason, so using "owner" instead.
-%verify(owner) %{_bindir}/%{?cross}ld
+# Strictly speaking ld is a symlink not a ghost file, but %%verify does not support symlinks
+%ghost %{_bindir}/%{?cross}ld
 %{_bindir}/%{?cross}ld.bfd
 
 %if %{with docs}
@@ -986,6 +990,15 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Mon Jan 24 2022 Nick Clifton  <nickc@redhat.com> - 2.35.2-17
+- Add upstream patch to use the directory name in .file 0, fixes ccache FTBFS (#2043970)
+
+* Fri Jan 21 2022 Nick Clifton  <nickc@redhat.com> - 2.35.2-16
+- Fix the handling of the /usr/bin/ld file.  (#2042447)
+
+* Tue Jan 18 2022 Nick Clifton  <nickc@redhat.com> - 2.35.2-15
+- Fix testsuite failures.  (#2039325)
+
 * Tue Dec 14 2021 Nick Clifton  <nickc@redhat.com> - 2.35.2-14
 - Add support for an Intel AMX instructions.  (#2030554)
 
