@@ -7,7 +7,7 @@ diff -rup binutils.orig/binutils/NEWS binutils-2.30/binutils/NEWS
 +* Tools which display names or strings (readelf, strings, nm, objdump)
 +  have a new command line option which controls how unicode characters are
 +  handled.  By default they are treated as normal for the tool.  Using
-+  --unicode=show will display them according to the current locale.
++  --unicode=locale will display them according to the current locale.
 +  Using --unicode=hex will display them as hex byte values, whilst
 +  --unicode=escape will display them as escape sequences.  In addition
 +  using --unicode=highlight will display them as unicode escape sequences
