@@ -43,7 +43,7 @@
 Summary: A GNU collection of binary utilities
 Name: binutils%{?name_cross}%{?_with_debug:-debug}
 Version: 2.30
-Release: 117%{?dist}
+Release: 119%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -627,6 +627,10 @@ Patch100: binutils-s390-z16.patch
 # Lifetime: Fixed in 2.35
 Patch101: binutils-coffgen-buffer-overrun.patch
 
+# Purpose:  Fix where the BFD library automatically searches for plugins.
+# Lifetime: Fixed in 2.35
+Patch102: binutils-plugin-search.patch
+
 #----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
@@ -865,6 +869,7 @@ using libelf instead of BFD.
 %patch99 -p1
 %patch100 -p1
 %patch101 -p1
+%patch102 -p1
 
 # We cannot run autotools as there is an exact requirement of autoconf-2.59.
 # FIXME - this is no longer true.  Maybe try reinstating autotool use ?
@@ -1314,6 +1319,12 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Mon Sep 05 2022 Nick Clifton  <nickc@redhat.com> - 2.30-119
+- NVR Bump in order to allow rebuild now that the rhel-8.8.0-candidate tag is available.
+
+* Tue Aug 30 2022 Nick Clifton  <nickc@redhat.com> - 2.30-118
+- Fix where the BFD library searches for plugins.  (#2119380)
+
 * Mon Apr 25 2022 Nick Clifton  <nickc@redhat.com> - 2.30-117
 - Fix a potential buffer overrun in the BFD library's PE handling code.  (#2076973)
 
